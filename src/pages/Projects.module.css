@@ -1,0 +1,200 @@
+.root {
+  min-height: 100vh;
+  background: var(--color-void);
+  color: var(--color-text);
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+.bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(108,99,255,0.10), transparent);
+}
+.circle { position: absolute; border-radius: 50%; border: 1px solid rgba(108,99,255,0.07); }
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(80px,10vw,120px) clamp(24px,5vw,64px) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+[data-fade] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+.sectionTag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent);
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 14px;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.5vw, 68px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.05;
+}
+.subText {
+  font-size: 15px;
+  color: rgba(232,232,240,0.55);
+  margin-top: 12px;
+  max-width: 480px;
+  line-height: 1.65;
+}
+
+.projectList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 20px;
+}
+@media (max-width: 960px) { .projectList { grid-template-columns: 1fr; } }
+
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 28px 28px 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.3s, background 0.3s, transform 0.25s;
+}
+.card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.04); }
+
+@media (max-width: 640px) {
+  .card {
+    padding: 24px 20px 20px;
+  }
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 12px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.cardEmoji { font-size: 24px; }
+.cardMeta { display: flex; align-items: center; gap: 10px; }
+.cardTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  border: 1px solid;
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+}
+.cardYear {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
+.cardHeadline {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(232,232,240,0.8);
+  position: relative;
+  z-index: 1;
+}
+.cardDesc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(232,232,240,0.55);
+  position: relative;
+  z-index: 1;
+}
+
+.highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+.highlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(232,232,240,0.65);
+  line-height: 1.55;
+}
+.bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+.stackChip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 2px;
+  color: var(--color-text-muted);
+}
+
+.cardFooter {
+  position: relative;
+  z-index: 1;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin-top: 4px;
+}
+.githubLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: opacity 0.2s;
+}
+.githubLink:hover { opacity: 0.7; }

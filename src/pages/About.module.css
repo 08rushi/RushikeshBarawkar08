@@ -1,0 +1,271 @@
+.root {
+  min-height: 100vh;
+  background: var(--color-void);
+  color: var(--color-text);
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+/* ── Background decoration ───────────────────────────────────────── */
+.bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(108,99,255,0.12), transparent);
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(108,99,255,0.08);
+}
+
+/* ── Layout ──────────────────────────────────────────────────────── */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(80px,10vw,120px) clamp(24px,5vw,64px) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* ── Fade-in animation ───────────────────────────────────────────── */
+[data-fade] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* ── Section label ───────────────────────────────────────────────── */
+.sectionTag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent);
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.header {}
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--color-text);
+}
+
+.subHeading {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 40px;
+}
+
+/* ── Two-col intro ───────────────────────────────────────────────── */
+.intro {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .intro { grid-template-columns: 1fr; }
+}
+
+/* Avatar */
+.introLeft { display: flex; flex-direction: column; gap: 32px; }
+.avatarBox {
+  width: 160px;
+  height: 160px;
+  border-radius: 16px;
+  border: 1px solid rgba(108,99,255,0.25);
+  background: rgba(108,99,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.avatarInitials {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--color-accent);
+  letter-spacing: -2px;
+}
+.avatarGlow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* Stats */
+.quickStats { display: flex; flex-direction: column; gap: 16px; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.statNum {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.statLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* Bio */
+.introRight { display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
+.bio {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(232,232,240,0.72);
+}
+.bio strong { color: var(--color-text); }
+
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border: 1px solid rgba(108,99,255,0.3);
+  border-radius: 3px;
+  color: var(--color-accent);
+  background: rgba(108,99,255,0.06);
+  letter-spacing: 0.06em;
+}
+
+/* ── Timeline ────────────────────────────────────────────────────── */
+.timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(108,99,255,0.4), transparent);
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 20px;
+  padding-bottom: 48px;
+}
+
+.timelineDot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background: var(--color-void);
+  margin-top: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(108,99,255,0.4);
+}
+
+.timelineContent { display: flex; flex-direction: column; gap: 6px; }
+
+.timelineTop { display: flex; align-items: center; gap: 12px; }
+.timelineRole {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.timelineBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  background: rgba(74,222,128,0.1);
+  color: #4ade80;
+  border: 1px solid rgba(74,222,128,0.3);
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+}
+
+.timelineCompany {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.timelinePeriod {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.06em;
+}
+.timelineDesc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(232,232,240,0.62);
+  margin-top: 4px;
+  max-width: 620px;
+}
+.timelineTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.timelineTags span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 2px;
+  color: var(--color-text-muted);
+}
+
+/* ── Education ───────────────────────────────────────────────────── */
+.educationSection { display: flex; flex-direction: column; gap: 20px; }
+.eduCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  border: 1px solid rgba(108,99,255,0.18);
+  border-radius: 8px;
+  background: rgba(108,99,255,0.04);
+  max-width: 480px;
+}
+.eduIcon { font-size: 28px; }
+.eduDegree {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.eduCollege {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.06em;
+}
